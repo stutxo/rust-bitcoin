@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: CC0-1.0
+
+[package]
+name = "shrincs-bitcoin-examples"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+license = "CC0-1.0"
+description = "Experimental SHRINCS P2MR spending examples using rust-bitcoin"
+
+# SHRINCS requires a newer compiler than the main workspace.
+[workspace]
+members = ["."]
+resolver = "2"
+
+[dependencies]
+bitcoin = { path = "../.." }
+getrandom = { version = "=0.3.4", features = ["std"] }
+shrincs = "=0.2.0"
+
+[[example]]
+name = "shrincs-stateful"
+path = "stateful.rs"
+
+[[example]]
+name = "shrincs-stateless"
+path = "stateless.rs"
